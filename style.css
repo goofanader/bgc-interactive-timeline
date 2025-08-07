@@ -1,0 +1,222 @@
+:root {
+  /* color palette */
+  --lightest-color: #E5D8F0;
+  --light-color: #C8ACD6;
+  --medium-color: #433D8B;
+  --dark-color: #2E236C;
+  --darkest-color: #17153B;
+  --text-color-vs-dark: #FFFFFF;
+  
+  /* default text and background colors */
+  --text-color: var(--darkest-color);
+  --bg-color: var(--lightest-color);
+  
+  /* intro section colors */
+  --intro-bg-color: var(--light-color);
+  --intro-h1-color: var(--dark-color);
+  --intro-h2-color: var(--medium-color);
+  
+  /* timeline colors */
+  --timeline-bg-color: var(--bg-color);
+  --timeline-color: var(--medium-color);
+  --year-text-color: var(--text-color-vs-dark);
+  --event-title-color: var(--dark-color);
+  
+  /* hover effects */
+  --hover-transition-time: .25s;
+  --transition-ease: ease-in-out;
+  
+  /* detail panel colors */
+  --details-bg-color: var(--medium-color);
+  --details-text-color: var(--text-color-vs-dark);
+  --details-header-bg: var(--darkest-color);
+  --details-year-color: var(--lightest-color);
+  
+  /* detail panel transitions */
+  --movement-time: .5s;
+  --movement-ease: ease-out;
+}
+
+body {
+  font-family: "Roboto", "Arial", serif;
+  text-align: center;
+  background-color: var(--bg-color);
+  font-size: 16px;
+  color: var(--text-color);
+  padding: 0;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* class for when the details panel is opened */
+body.opened {
+  overflow: hidden;
+}
+
+/* intro container styling */
+.intro-container {
+  padding: 0rem 0rem 1rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: var(--intro-bg-color);
+}
+.heading-container {
+  padding: 0rem 2rem 2rem;
+}
+.heading-container h1 {
+  font-size: 4rem;
+  margin: 0;
+  color: var(--intro-h1-color);
+}
+.heading-container h2 {
+  margin: 0;
+  font-size: 3rem;
+  color: var(--intro-h2-color);
+}
+.intro-container p {
+  font-size: 1.1rem;
+  padding: 0rem 2rem;
+}
+.image-container {
+  padding: 1rem 3rem 5rem;
+}
+.image-container img {
+  width: 90%;
+  max-width: 300px;
+}
+
+/* timeline container styling */
+.timeline-container {
+  background-color: var(--timeline-bg-color);
+  padding: 2rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: sticky;
+  min-height: 100vh;
+  text-align: left;
+  gap: 10rem;
+}
+
+.line {
+  height: calc(100% - 12rem);
+  background-color: var(--timeline-color);
+  position: absolute;
+  left: calc(3rem + 3em);
+  width: .5rem;
+  top: 7rem;
+  z-index: -1;
+}
+.event-year {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--year-text-color);
+  transition: transform var(--hover-transition-time) var(--transition-ease);
+}
+.event-year span {
+  border-radius: 50%;
+  border: 1px solid var(--timeline-color);
+  background-color: var(--timeline-color);
+  padding: 1.5em 1em;
+}
+
+/* timeline event styling */
+.event {
+  padding: 2rem 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: flex-start;
+  cursor: pointer;
+}
+
+.event-title {
+  text-align: left;
+  flex-grow: 2;
+  font-size: 1.5em;
+  font-weight: bold;
+  color: var(--event-title-color);
+  position: relative;
+  left: 0;
+  transition: left var(--hover-transition-time) var(--transition-ease);
+}
+.event i {
+  position: relative;
+  left: 0;
+  font-size: 2.5em;
+  color: var(--event-title-color);
+  transition: left var(--hover-transition-time) var(--transition-ease);
+}
+.event-details {
+  display: none;
+}
+
+/* details panel styling */
+.details-panel {
+  position: fixed;
+  background-color: var(--details-bg-color);
+  color: var(--details-text-color);
+  text-align: center;
+  width: 100vw;
+  min-height: 100vh;
+  transition: left var(--movement-time) var(--movement-ease);
+  z-index: 100;
+  left: 100vw;
+  top: 0;
+}
+.opened .details-panel {
+  left: 0;
+}
+
+.details-header {
+  padding: 1.75rem 4rem;
+  background-color: var(--details-header-bg);
+}
+#title {
+  font-size: 2.25em;
+}
+#year {
+  font-size: 1.75em;
+  color: var(--details-year-color);
+}
+#closeDetails {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 1rem;
+  font-size: 2em;
+  cursor: pointer;
+  transition: transform var(--hover-transition-time) var(--transition-ease);
+}
+
+/* event details styling */
+#detailsInsert {
+  overflow-y: auto;
+  height: 75vh;
+  position: relative;
+  top: 0;
+  left: 0;
+  padding: 2rem;
+}
+#detailsInsert img {
+  width: 100%;
+  max-width: 450px;
+}
+
+/* hover effects */
+.event:hover .event-year {
+  transform: scale(1.05);
+}
+.event:hover .event-title {
+  left: .5rem;
+}
+.event:hover i {
+  left: .5rem;
+}
+
+#closeDetails:hover {
+  transform: scale(1.1);
+}
